@@ -1,7 +1,7 @@
 {
 	"name": "@crazygl/hero-cloth-wave",
-	"version": "0.1.0",
-	"description": "Cloth Wave — large piece of silky fabric undulating in wind, with anisotropic Kajiya-Kay highlights and pointer-driven dents.",
+	"version": "0.1.1",
+	"description": "Cloth Wave — A large piece of silk fills the screen, undulating in wind with anisotropic highlights along its fibre direction. Pointer presses dent the fabric and slowly relax back. A customizable CrazyGL animated hero section — WebGL, React, drop-in.",
 	"type": "module",
 	"main": "./dist/index.js",
 	"module": "./dist/index.js",
@@ -21,7 +21,7 @@
 		"LICENSE"
 	],
 	"dependencies": {
-		"@crazygl/core": "^0.1.0"
+		"@crazygl/core": "^0.1.1"
 	},
 	"peerDependencies": {
 		"react": ">=18",
@@ -36,5 +36,30 @@
 	},
 	"publishConfig": {
 		"access": "public"
+	},
+	"keywords": [
+		"cloth",
+		"silk",
+		"anisotropic",
+		"vertex-displacement",
+		"fabric",
+		"premium",
+		"cloth-wave",
+		"crazygl",
+		"hero",
+		"hero-section",
+		"webgl",
+		"react",
+		"animation",
+		"ui",
+		"landing-page",
+		"interactive",
+		"frontend",
+		"component",
+		"canvas",
+		"three"
+	],
+	"bugs": {
+		"url": "https://github.com/crazygl-com/hero-cloth-wave/issues"
 	}
 }
