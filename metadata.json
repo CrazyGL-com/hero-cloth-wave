@@ -1,0 +1,247 @@
+{
+	"name": "Cloth Wave",
+	"slug": "cloth-wave",
+	"version": 1,
+	"description": "A large piece of silk fills the screen, undulating in wind with anisotropic highlights along its fibre direction. Pointer presses dent the fabric and slowly relax back.",
+	"dependencies": [],
+	"authorName": "@ybouane",
+	"authorUrl": "https://x.com/ybouane",
+	"tags": [
+		"cloth",
+		"silk",
+		"anisotropic",
+		"vertex-displacement",
+		"fabric",
+		"premium"
+	],
+	"category": "Premium",
+	"featured": true,
+	"poster": "/images/heroes/cloth-wave.png",
+	"install": {
+		"package": "@crazygl/hero-cloth-wave"
+	},
+	"config": {
+		"managedWidth": true,
+		"innerWidth": 1100,
+		"managedHeight": true,
+		"defaultHeight": 720,
+		"styleInheritance": "none",
+		"usesCanvas": true,
+		"usesWebGL": true,
+		"pointerTracking": true,
+		"resizeTracking": true,
+		"interactive": true,
+		"supportsFontCustomization": true,
+		"interactivityModes": [
+			"pointer",
+			"none"
+		],
+		"interactivity": "pointer"
+	},
+	"customizer": {
+		"sections": [
+			{
+				"label": "Content",
+				"fields": [
+					{
+						"id": "contentType",
+						"label": "Content Type",
+						"type": "select",
+						"default": "heading",
+						"options": [
+							{
+								"label": "Heading",
+								"value": "heading"
+							},
+							{
+								"label": "Two Columns",
+								"value": "two-columns"
+							},
+							{
+								"label": "Custom",
+								"value": "custom"
+							}
+						]
+					},
+					{
+						"id": "heading",
+						"label": "Heading",
+						"type": "text",
+						"default": "Silk in the wind.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "subheading",
+						"label": "Subheading",
+						"type": "textarea",
+						"default": "Anisotropic highlights run along the fibre. Drag the cursor to dent the cloth \u2014 it relaxes back like real silk.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "column1",
+						"label": "Column 1",
+						"type": "node",
+						"default": "<h2>Anisotropic shading</h2><p>Highlight along the warp, not radial.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "column2",
+						"label": "Column 2",
+						"type": "node",
+						"default": "<h2>Pointer-reactive</h2><p>The cursor presses an indent that slowly settles.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "content",
+						"label": "Content",
+						"type": "node",
+						"default": "<h1>Silk in the wind.</h1>",
+						"showWhen": {
+							"contentType": "custom"
+						}
+					}
+				]
+			},
+			{
+				"label": "Material",
+				"fields": [
+					{
+						"id": "silkColor",
+						"label": "Silk colour",
+						"type": "color",
+						"default": "#5b1235",
+						"description": "Base diffuse hue of the fabric."
+					},
+					{
+						"id": "highlightColor",
+						"label": "Highlight colour",
+						"type": "color",
+						"default": "#ffd29c",
+						"description": "Anisotropic specular tint \u2014 the glint along the fibre."
+					},
+					{
+						"id": "rimColor",
+						"label": "Rim colour",
+						"type": "color",
+						"default": "#ff8ac1",
+						"description": "Subtle Fresnel rim."
+					},
+					{
+						"id": "anisotropy",
+						"label": "Anisotropy",
+						"type": "slider",
+						"default": 1,
+						"min": 0.2,
+						"max": 2.5,
+						"step": 0.05,
+						"description": "How tight the silk highlight is. Real silk: ~1.0\u20131.4."
+					},
+					{
+						"id": "fiberAngle",
+						"label": "Fibre angle (\u00b0)",
+						"type": "slider",
+						"default": 20,
+						"min": -90,
+						"max": 90,
+						"step": 1,
+						"unit": "\u00b0",
+						"description": "Orientation of the warp threads. Highlights run perpendicular."
+					},
+					{
+						"id": "sheen",
+						"label": "Sheen",
+						"type": "slider",
+						"default": 0.6,
+						"min": 0,
+						"max": 1.5,
+						"step": 0.05,
+						"description": "Diffuse sheen amount \u2014 that velvety silk glow at grazing angles."
+					}
+				]
+			},
+			{
+				"label": "Wind",
+				"fields": [
+					{
+						"id": "windAngle",
+						"label": "Wind direction (\u00b0)",
+						"type": "slider",
+						"default": 12,
+						"min": -180,
+						"max": 180,
+						"step": 1,
+						"unit": "\u00b0"
+					},
+					{
+						"id": "windAmplitude",
+						"label": "Wind amplitude",
+						"type": "slider",
+						"default": 0.5,
+						"min": 0,
+						"max": 1.2,
+						"step": 0.01,
+						"description": "How far the cloth folds."
+					},
+					{
+						"id": "windSpeed",
+						"label": "Wind speed",
+						"type": "slider",
+						"default": 1,
+						"min": 0,
+						"max": 3,
+						"step": 0.05
+					},
+					{
+						"id": "scale",
+						"label": "Wave scale",
+						"type": "slider",
+						"default": 1,
+						"min": 0.4,
+						"max": 2.5,
+						"step": 0.05,
+						"description": "How tightly the fabric ripples."
+					}
+				]
+			},
+			{
+				"label": "Background",
+				"fields": [
+					{
+						"id": "bgTopColor",
+						"label": "BG top",
+						"type": "color",
+						"default": "#0a0613"
+					},
+					{
+						"id": "bgBottomColor",
+						"label": "BG bottom",
+						"type": "color",
+						"default": "#1c0820"
+					}
+				]
+			},
+			{
+				"label": "Typography",
+				"fields": [
+					{
+						"id": "headingFontFamily",
+						"label": "Heading Font",
+						"type": "font",
+						"default": "Inherit",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					}
+				]
+			}
+		]
+	}
+}
